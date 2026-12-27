@@ -1,6 +1,8 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const swaggerUi = require('swagger-ui-express');
+const openApiDoc = require('./docs/openapi.json');
 const { sequelize } = require('./models');
 
 const authRoutes = require('./routes/authRoutes');
@@ -24,6 +26,7 @@ app.get('/', (req, res) => {
   });
 });
 
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openApiDoc));
 app.use('/api/auth', authRoutes);
 app.use('/api/series', seriesRoutes);
 app.use('/api/monsters', monsterRoutes);

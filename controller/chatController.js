@@ -10,7 +10,8 @@ const askChatbot = async (req, res) => {
 
     const q = message.toLowerCase();
 
-    if (q.includes('halo') || q.includes('hai') || q.includes('bantu') || q.includes('help')) {
+    // Pakai regex \b supaya "rathalos" tidak terbaca sebagai "halo"
+    if (/\b(halo|hai|bantu|help)\b/.test(q)) {
       return res.status(200).json({
         reply:
           'Halo Hunter! Aku asisten WyvernDex. Kamu bisa tanya soal kelemahan monster (contoh: "kelemahan Rathalos"), daftar monster, seri game, atau tips berburu.',

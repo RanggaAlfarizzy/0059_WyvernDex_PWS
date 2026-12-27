@@ -30,7 +30,23 @@ app.get('/', (req, res) => {
 
 app.use('/api/chat', chatRoutes);
 app.use(express.static(path.join(__dirname, 'public')));
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openApiDoc));
+
+// Gunakan CDN untuk aset Swagger UI agar tampil normal di Vercel serverless
+const SWAGGER_CSS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui.min.css';
+const SWAGGER_JS_URL = [
+  'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui-bundle.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui-standalone-preset.min.js',
+];
+
+app.use(
+  '/api-docs',
+  swaggerUi.serve,
+  swaggerUi.setup(openApiDoc, {
+    customCssUrl: SWAGGER_CSS_URL,
+    customJs: SWAGGER_JS_URL,
+  })
+);
+
 app.use('/api/auth', authRoutes);
 app.use('/api/series', seriesRoutes);
 app.use('/api/monsters', monsterRoutes);

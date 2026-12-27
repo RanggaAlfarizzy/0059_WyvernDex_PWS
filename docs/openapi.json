@@ -1,0 +1,130 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "WyvernDex PWS API",
+    "version": "1.0.0",
+    "description": "REST API ensiklopedia ekologi monster, loadout, dan hunt log berbasis Node.js, Express, Sequelize, PostgreSQL (Supabase), dan JWT RBAC."
+  },
+  "servers": [
+    { "url": "http://localhost:3000", "description": "Local Development Server" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Register user baru (role default: HUNTER)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": { "type": "string", "example": "HunterBaru" },
+                  "email": { "type": "string", "example": "baru@wyverndex.com" },
+                  "password": { "type": "string", "example": "password123" },
+                  "favorite_weapon": { "type": "string", "example": "Dual Blades" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Registrasi berhasil" } }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Login untuk mendapatkan Access Token & Refresh Token",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": { "type": "string", "example": "admin@wyverndex.com" },
+                  "password": { "type": "string", "example": "password123" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Login berhasil" } }
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Dapatkan Access Token baru menggunakan Refresh Token",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": { "refreshToken": { "type": "string" } }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Access Token baru berhasil dibuat" } }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Logout & hapus Refresh Token dari database",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": { "refreshToken": { "type": "string" } }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Logout berhasil" } }
+      }
+    },
+    "/api/series": {
+      "get": { "tags": ["Game Series"], "summary": "Ambil semua seri game", "responses": { "200": { "description": "Berhasil" } } },
+      "post": { "tags": ["Game Series"], "summary": "Tambah seri game (ADMIN)", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Berhasil" } } }
+    },
+    "/api/monsters": {
+      "get": {
+        "tags": ["Monsters"],
+        "summary": "Ambil semua monster (support ?search=, ?series_id=, ?species_type=)",
+        "responses": { "200": { "description": "Berhasil" } }
+      },
+      "post": {
+        "tags": ["Monsters"],
+        "summary": "Tambah monster baru (ADMIN)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Berhasil" } }
+      }
+    },
+    "/api/loadouts": {
+      "get": { "tags": ["Hunt Loadouts"], "summary": "Ambil loadout user", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Berhasil" } } },
+      "post": { "tags": ["Hunt Loadouts"], "summary": "Buat loadout baru", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Berhasil" } } }
+    },
+    "/api/hunt-logs": {
+      "get": { "tags": ["Hunt Logs"], "summary": "Ambil hunt log user", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Berhasil" } } },
+      "post": { "tags": ["Hunt Logs"], "summary": "Catat hunt log baru", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Berhasil" } } }
+    },
+    "/api/users/profile": {
+      "get": { "tags": ["Users"], "summary": "Lihat profil user yang sedang login", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Berhasil" } } }
+    }
+  }
+}

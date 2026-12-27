@@ -4,6 +4,8 @@ const cors = require('cors');
 const swaggerUi = require('swagger-ui-express');
 const openApiDoc = require('./docs/openapi.json');
 const { sequelize } = require('./models');
+const path = require('path');
+const chatRoutes = require('./routes/chatRoutes');
 
 const authRoutes = require('./routes/authRoutes');
 const seriesRoutes = require('./routes/seriesRoutes');
@@ -26,6 +28,8 @@ app.get('/', (req, res) => {
   });
 });
 
+app.use('/api/chat', chatRoutes);
+app.use(express.static(path.join(__dirname, 'public')));
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openApiDoc));
 app.use('/api/auth', authRoutes);
 app.use('/api/series', seriesRoutes);

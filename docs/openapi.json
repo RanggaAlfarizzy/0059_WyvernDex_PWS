@@ -100,31 +100,289 @@
     },
     "/api/series": {
       "get": { "tags": ["Game Series"], "summary": "Ambil semua seri game", "responses": { "200": { "description": "Berhasil" } } },
-      "post": { "tags": ["Game Series"], "summary": "Tambah seri game (ADMIN)", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Berhasil" } } }
+      "post": {
+        "tags": ["Game Series"],
+        "summary": "Tambah seri game (ADMIN)",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": { "type": "string", "example": "Monster Hunter: World" },
+                  "release_year": { "type": "integer", "example": 2018 },
+                  "description": { "type": "string", "example": "Ekspedisi New World." }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Berhasil" } }
+      }
+    },
+    "/api/series/{id}": {
+      "get": {
+        "tags": ["Game Series"],
+        "summary": "Ambil detail seri game berdasarkan ID",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Berhasil" }, "404": { "description": "Tidak ditemukan" } }
+      },
+      "put": {
+        "tags": ["Game Series"],
+        "summary": "Perbarui seri game (ADMIN)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": { "type": "string" },
+                  "release_year": { "type": "integer" },
+                  "description": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Berhasil" } }
+      },
+      "delete": {
+        "tags": ["Game Series"],
+        "summary": "Hapus seri game (ADMIN)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Berhasil" } }
+      }
     },
     "/api/monsters": {
       "get": {
         "tags": ["Monsters"],
         "summary": "Ambil semua monster (support ?search=, ?series_id=, ?species_type=)",
+        "parameters": [
+          { "name": "search", "in": "query", "schema": { "type": "string" } },
+          { "name": "series_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "species_type", "in": "query", "schema": { "type": "string" } }
+        ],
         "responses": { "200": { "description": "Berhasil" } }
       },
       "post": {
         "tags": ["Monsters"],
         "summary": "Tambah monster baru (ADMIN)",
         "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "series_id": { "type": "integer", "example": 1 },
+                  "name": { "type": "string", "example": "Nergigante" },
+                  "species_type": { "type": "string", "example": "Elder Dragon" },
+                  "element_weakness": { "type": "string", "example": "Thunder" },
+                  "ailment_weakness": { "type": "string", "example": "Blast" },
+                  "habitat": { "type": "string", "example": "Elder's Recess" },
+                  "danger_level": { "type": "integer", "example": 8 }
+                }
+              }
+            }
+          }
+        },
         "responses": { "201": { "description": "Berhasil" } }
+      }
+    },
+    "/api/monsters/{id}": {
+      "get": {
+        "tags": ["Monsters"],
+        "summary": "Ambil detail monster berdasarkan ID",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Berhasil" }, "404": { "description": "Tidak ditemukan" } }
+      },
+      "put": {
+        "tags": ["Monsters"],
+        "summary": "Perbarui monster (ADMIN)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object" } } }
+        },
+        "responses": { "200": { "description": "Berhasil" } }
+      },
+      "delete": {
+        "tags": ["Monsters"],
+        "summary": "Hapus monster (ADMIN)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Berhasil" } }
       }
     },
     "/api/loadouts": {
       "get": { "tags": ["Hunt Loadouts"], "summary": "Ambil loadout user", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Berhasil" } } },
-      "post": { "tags": ["Hunt Loadouts"], "summary": "Buat loadout baru", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Berhasil" } } }
+      "post": {
+        "tags": ["Hunt Loadouts"],
+        "summary": "Buat loadout baru",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "monster_id": { "type": "integer", "example": 1 },
+                  "loadout_name": { "type": "string", "example": "Anti-Rathalos" },
+                  "recommended_weapon": { "type": "string", "example": "Long Sword" },
+                  "item_pouch_list": { "type": "string", "example": "Flash Pod, Mega Potion" },
+                  "canteen_food_buff": { "type": "string", "example": "Attack Up (L)" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Berhasil" } }
+      }
+    },
+    "/api/loadouts/{id}": {
+      "get": {
+        "tags": ["Hunt Loadouts"],
+        "summary": "Ambil detail loadout berdasarkan ID",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Berhasil" } }
+      },
+      "put": {
+        "tags": ["Hunt Loadouts"],
+        "summary": "Perbarui loadout",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object" } } }
+        },
+        "responses": { "200": { "description": "Berhasil" } }
+      },
+      "delete": {
+        "tags": ["Hunt Loadouts"],
+        "summary": "Hapus loadout",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Berhasil" } }
+      }
     },
     "/api/hunt-logs": {
       "get": { "tags": ["Hunt Logs"], "summary": "Ambil hunt log user", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Berhasil" } } },
-      "post": { "tags": ["Hunt Logs"], "summary": "Catat hunt log baru", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Berhasil" } } }
+      "post": {
+        "tags": ["Hunt Logs"],
+        "summary": "Catat hunt log baru",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "monster_id": { "type": "integer", "example": 1 },
+                  "weapon_used": { "type": "string", "example": "Long Sword" },
+                  "clear_time": { "type": "string", "example": "08:45" },
+                  "hunt_status": { "type": "string", "example": "SLAYED" },
+                  "strategy_notes": { "type": "string", "example": "Gunakan Flash Pod." }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Berhasil" } }
+      }
+    },
+    "/api/hunt-logs/{id}": {
+      "get": {
+        "tags": ["Hunt Logs"],
+        "summary": "Ambil detail hunt log berdasarkan ID",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Berhasil" } }
+      },
+      "put": {
+        "tags": ["Hunt Logs"],
+        "summary": "Perbarui hunt log",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object" } } }
+        },
+        "responses": { "200": { "description": "Berhasil" } }
+      },
+      "delete": {
+        "tags": ["Hunt Logs"],
+        "summary": "Hapus hunt log",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Berhasil" } }
+      }
     },
     "/api/users/profile": {
       "get": { "tags": ["Users"], "summary": "Lihat profil user yang sedang login", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Berhasil" } } }
+    },
+    "/api/users": {
+      "get": { "tags": ["Users"], "summary": "Ambil semua user (ADMIN)", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Berhasil" } } }
+    },
+    "/api/users/{id}": {
+      "get": {
+        "tags": ["Users"],
+        "summary": "Ambil detail user berdasarkan ID (ADMIN)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Berhasil" } }
+      },
+      "put": {
+        "tags": ["Users"],
+        "summary": "Perbarui data user",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object" } } }
+        },
+        "responses": { "200": { "description": "Berhasil" } }
+      },
+      "delete": {
+        "tags": ["Users"],
+        "summary": "Hapus user (ADMIN)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Berhasil" } }
+      }
+    },
+    "/api/chat": {
+      "post": {
+        "tags": ["Chatbot"],
+        "summary": "Tanya asisten WyvernDex soal monster, kelemahan, seri game, atau loadout",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "message": { "type": "string", "example": "kelemahan Rathalos" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Balasan dari asisten WyvernDex" },
+          "400": { "description": "Pesan kosong" }
+        }
+      }
     }
   }
 }

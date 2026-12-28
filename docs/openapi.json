@@ -37,8 +37,8 @@
                 "type": "object",
                 "properties": {
                   "username": { "type": "string", "example": "HunterBaru" },
-                  "email": { "type": "string", "example": "baru@wyverndex.com" },
-                  "password": { "type": "string", "example": "password123" },
+                  "email": { "type": "string", "example": "hunter@example.com" },
+                  "password": { "type": "string", "example": "your_password_here" },
                   "favorite_weapon": { "type": "string", "example": "Dual Blades" }
                 }
               }
@@ -59,8 +59,8 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "email": { "type": "string", "example": "admin@wyverndex.com" },
-                  "password": { "type": "string", "example": "password123" }
+                  "email": { "type": "string", "example": "user@example.com" },
+                  "password": { "type": "string", "example": "your_password_here" }
                 }
               }
             }

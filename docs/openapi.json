@@ -6,7 +6,14 @@
     "description": "REST API ensiklopedia ekologi monster, loadout, dan hunt log berbasis Node.js, Express, Sequelize, PostgreSQL (Supabase), dan JWT RBAC."
   },
   "servers": [
-    { "url": "http://localhost:3000", "description": "Local Development Server" }
+    {
+      "url": "https://0059-wyvern-dex-pws.vercel.app",
+      "description": "Production Server (Vercel)"
+    },
+    {
+      "url": "http://localhost:3000",
+      "description": "Local Development Server"
+    }
   ],
   "components": {
     "securitySchemes": {
